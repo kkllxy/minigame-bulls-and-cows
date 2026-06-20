@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>猜数字教练</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div>
+          <h1>猜数字教练</h1>
+          <p>边玩 Bulls and Cows，边学习逻辑排除和控制变量。</p>
+        </div>
+        <button class="ghost-button" id="helpButton" type="button" aria-haspopup="dialog">
+          规则与策略
+        </button>
+      </header>
+
+      <main class="workspace">
+        <section class="panel play-panel" aria-labelledby="playTitle">
+          <div class="panel-heading">
+            <h2 id="playTitle">本局猜测</h2>
+            <span class="round-pill" id="roundPill">第 1 步</span>
+          </div>
+
+          <form class="guess-form" id="guessForm" novalidate>
+            <label for="guessInput">输入 4 位不重复数字</label>
+            <div class="input-row">
+              <input
+                id="guessInput"
+                name="guess"
+                type="text"
+                inputmode="numeric"
+                autocomplete="off"
+                maxlength="4"
+                placeholder="输入4位不重复数字"
+                aria-describedby="errorText"
+              />
+              <button class="primary-button" type="submit">提交猜测</button>
+            </div>
+            <p class="error-text" id="errorText" role="alert"></p>
+          </form>
+
+          <div class="status-box" id="statusBox">
+            <span class="status-label">目标</span>
+            <strong>找出 4 位不重复密码</strong>
+            <p>首位可以是 0。每次反馈会告诉你 A 和 B 的数量。</p>
+          </div>
+
+          <div class="actions">
+            <button class="secondary-button" id="newGameButton" type="button">新一局</button>
+          </div>
+        </section>
+
+        <section class="panel history-panel" aria-labelledby="historyTitle">
+          <div class="panel-heading">
+            <h2 id="historyTitle">历史记录</h2>
+            <span class="count-label" id="candidateCount">候选 5040 个</span>
+          </div>
+          <div class="history-list" id="historyList" aria-live="polite">
+            <div class="empty-state">
+              <strong>建议先猜 1234</strong>
+              <span>用一组连续数字收集第一批信息。</span>
+            </div>
+          </div>
+
+          <section class="candidate-summary" aria-labelledby="candidateSummaryTitle">
+            <div class="summary-heading">
+              <h3 id="candidateSummaryTitle">候选归纳</h3>
+              <span id="summaryMode">等待首猜</span>
+            </div>
+            <div id="candidateSummary" aria-live="polite"></div>
+          </section>
+        </section>
+
+        <section class="panel coach-panel" aria-labelledby="coachTitle">
+          <div class="panel-heading">
+            <h2 id="coachTitle">教练提示</h2>
+            <span class="strategy-tag" id="strategyTag">黄金开局</span>
+          </div>
+
+          <article class="coach-card">
+            <span>当前建议</span>
+            <strong id="adviceText">先猜 1234，快速覆盖 4 个数字。</strong>
+          </article>
+
+          <article class="coach-card">
+            <span>理由</span>
+            <p id="reasonText">
+              开局阶段最重要的是收集信息，不要急着排列。1234 能一次测试四个数字是否存在。
+            </p>
+          </article>
+
+          <div class="next-guess" id="nextGuessBox">
+            <span>推荐下一猜</span>
+            <button type="button" id="useSuggestionButton">1234</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="modalBackdrop" hidden>
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-header">
+          <h2 id="modalTitle">规则与策略</h2>
+          <button class="icon-button" id="closeModalButton" type="button" aria-label="关闭">×</button>
+        </div>
+
+        <div class="rule-grid">
+          <article>
+            <h3>A 和 B 的含义</h3>
+            <p><strong>A</strong>：数字正确且位置正确。<strong>B</strong>：数字正确但位置错误。</p>
+            <p>例如目标是 1203，猜 1024 会得到 1A2B。</p>
+          </article>
+          <article>
+            <h3>四大制胜法则</h3>
+            <ul>
+              <li><strong>黄金开局</strong>：先用 1234、5678 扩大数字覆盖面。</li>
+              <li><strong>绝对排除</strong>：0A0B 的数字不在答案里。</li>
+              <li><strong>控制变量</strong>：固定可能正确的位置，只替换少量数字验证。</li>
+              <li><strong>假设反证</strong>：把一个假设代入历史反馈，矛盾就排除。</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
